@@ -1,0 +1,580 @@
+<!DOCTYPE html>
+<html lang="fr" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>COMMENT FIRST - Workshop LinkedIn B2B</title>
+    <meta name="description" content="Une journée pour transformer vos interactions LinkedIn en opportunités business plus justes.">
+    <!-- Tailwind CSS pour le style -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Configuration des couleurs personnalisées Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        navy: '#1f2e45',
+                        gold: '#ae802d',
+                        cream: '#f7e7d5',
+                        peach: '#f2c7b3',
+                        red: '#942d2d',
+                        // Nous ne surchargeons pas 'slate' ici pour garder les nuances par défaut de Tailwind (slate-50, slate-900, etc.)
+                    },
+                    fontFamily: {
+                        serif: ['Georgia', 'serif'],
+                        sans: ['ui-sans-serif', 'system-ui', '-apple-system', 'BlinkMacSystemFont', 'Segoe UI', 'Roboto', 'Helvetica Neue', 'Arial', 'sans-serif'],
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'fade-in-up': 'fadeInUp 0.8s ease-out forwards',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0)' },
+                            '50%': { transform: 'translateY(-20px)' },
+                        },
+                        fadeInUp: {
+                            '0%': { opacity: '0', transform: 'translateY(20px)' },
+                            '100%': { opacity: '1', transform: 'translateY(0)' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Icônes Lucide -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        ::selection {
+            background-color: #ae802d;
+            color: white;
+        }
+        body {
+            background-color: #ffffff;
+            overflow-x: hidden;
+        }
+        /* Classes pour l'animation au scroll */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.5, 0, 0, 1);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+        /* Délais pour les grilles */
+        .delay-100 { transition-delay: 100ms; }
+        .delay-200 { transition-delay: 200ms; }
+        .delay-300 { transition-delay: 300ms; }
+    </style>
+</head>
+<body class="font-sans min-h-screen">
+
+    <!-- HERO SECTION -->
+    <header class="relative py-20 md:py-32 px-6 overflow-hidden bg-navy">
+        <div class="max-w-4xl mx-auto relative z-10 text-center">
+            <h1 class="text-4xl md:text-6xl lg:text-7xl font-serif font-bold text-white mb-6 leading-tight uppercase tracking-tight opacity-0 animate-[fadeInUp_0.8s_ease-out_forwards]">
+                COMMENT FIRST
+            </h1>
+            <p class="text-xl md:text-2xl text-white/90 mb-8 max-w-2xl mx-auto font-light leading-relaxed opacity-0 animate-[fadeInUp_0.8s_ease-out_0.2s_forwards]">
+                Une journée pour transformer vos interactions LinkedIn en opportunités business plus justes.
+            </p>
+            
+            <div class="flex flex-wrap justify-center gap-6 mb-10 text-white/80 text-sm md:text-base uppercase tracking-widest opacity-0 animate-[fadeInUp_0.8s_ease-out_0.4s_forwards]">
+                <span class="flex items-center gap-2 cursor-default hover:text-white transition-colors">
+                    <i data-lucide="calendar" class="text-gold w-5 h-5"></i> Vendredi 13 février 2026
+                </span>
+                <span class="flex items-center gap-2 cursor-default hover:text-white transition-colors">
+                    <i data-lucide="map-pin" class="text-gold w-5 h-5"></i> Strasbourg (Lieu exact à venir)
+                </span>
+            </div>
+
+            <div class="opacity-0 animate-[fadeInUp_0.8s_ease-out_0.6s_forwards]">
+                <a href="https://buy.stripe.com/14A00k4CD6ZR0h35jva7C02" target="_blank" rel="noopener noreferrer" 
+                   class="inline-block px-10 py-5 rounded-lg font-bold text-xl transition-all duration-300 hover:scale-105 hover:brightness-110 shadow-xl active:scale-95 text-center bg-gold text-white hover:shadow-gold/20 hover:shadow-2xl">
+                   Réserver ma place — 500€ HT
+                </a>
+                <p class="mt-6 text-white/60 text-sm italic">Présentiel · Max 8 personnes · Journée complète</p>
+            </div>
+        </div>
+        <!-- Animated Blob Background -->
+        <div class="absolute top-0 right-0 w-96 h-96 opacity-10 rounded-full blur-3xl bg-gold animate-float pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 w-64 h-64 opacity-5 rounded-full blur-3xl bg-cream animate-float pointer-events-none" style="animation-delay: 2s;"></div>
+    </header>
+
+    <!-- LE CONSTAT -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto reveal">
+            <div class="space-y-6 text-lg md:text-xl leading-relaxed text-slate-700">
+                <p>Vous êtes déjà sur LinkedIn.</p>
+                <p>Vous commentez. Vous échangez. Vous êtes visible.</p>
+                <p class="font-bold text-2xl md:text-3xl font-serif mt-10 text-navy reveal">Mais soyons clairs.</p>
+                <div class="reveal">
+                    <p>Vous ne passez pas du temps sur LinkedIn pour “interagir”. <br />
+                    <strong>Vous y êtes pour développer votre activité.</strong></p>
+                </div>
+                
+                <p class="reveal">Et aujourd’hui, quelque chose ne convertit pas aussi bien que ça le devrait.</p>
+                
+                <div class="grid md:grid-cols-2 gap-8 py-10">
+                    <div class="p-6 rounded-xl border-l-4 bg-slate-50 border-red transition-all duration-300 hover:shadow-lg hover:bg-white hover:-translate-y-1 reveal delay-100">
+                        <p>Vous échangez, mais peu de conversations débouchent sur des <strong>opportunités réelles</strong>.</p>
+                    </div>
+                    <div class="p-6 rounded-xl border-l-4 bg-slate-50 border-red transition-all duration-300 hover:shadow-lg hover:bg-white hover:-translate-y-1 reveal delay-200">
+                        <p>Vous êtes présent, mais vous avez du mal à identifier <strong>ce qui mérite vraiment votre énergie</strong>.</p>
+                    </div>
+                </div>
+
+                <p class="text-xl md:text-2xl italic text-center p-8 rounded-2xl bg-slate-50 border border-slate-100 transition-all duration-300 hover:bg-white hover:shadow-inner reveal">
+                    Le frein n'est pas l'énergie que vous y mettez, mais <span class="font-bold underline text-navy">les décisions que vous prenez avant même d'agir.</span>
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOLUTION CORE -->
+    <section class="py-24 px-6 bg-cream">
+        <div class="max-w-4xl mx-auto">
+            <div class="text-center mb-16 reveal">
+                <h2 class="text-3xl md:text-5xl font-serif font-bold mb-6 text-navy">
+                    COMMENT FIRST
+                </h2>
+                <p class="text-xl md:text-2xl italic">C’est une journée pour reprendre la main sur ça.</p>
+            </div>
+            
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="flex gap-4 items-start bg-white/40 p-6 rounded-lg transition-transform hover:-translate-y-1 reveal delay-100">
+                    <i data-lucide="x-circle" class="text-red w-6 h-6 shrink-0"></i>
+                    <p class="text-lg font-medium">Pas pour être plus visible.</p>
+                </div>
+                <div class="flex gap-4 items-start bg-white/40 p-6 rounded-lg transition-transform hover:-translate-y-1 reveal delay-200">
+                    <i data-lucide="x-circle" class="text-red w-6 h-6 shrink-0"></i>
+                    <p class="text-lg font-medium">Pas pour faire plus.</p>
+                </div>
+            </div>
+
+            <div class="bg-white p-10 rounded-2xl shadow-sm border border-peach/30 transition-all duration-500 hover:shadow-xl reveal">
+                <h3 class="text-2xl font-bold mb-8 text-navy">Mais pour mieux décider :</h3>
+                <ul class="grid sm:grid-cols-2 gap-6">
+                    <li class="flex items-center gap-4 text-xl group cursor-default hover:translate-x-1 transition-transform">
+                        <div class="w-3 h-3 rounded-full bg-gold transition-transform group-hover:scale-150"></div>
+                        <span>Où intervenir,</span>
+                    </li>
+                    <li class="flex items-center gap-4 text-xl group cursor-default hover:translate-x-1 transition-transform">
+                        <div class="w-3 h-3 rounded-full bg-gold transition-transform group-hover:scale-150"></div>
+                        <span>Avec qui approfondir,</span>
+                    </li>
+                    <li class="flex items-center gap-4 text-xl group cursor-default hover:translate-x-1 transition-transform">
+                        <div class="w-3 h-3 rounded-full bg-gold transition-transform group-hover:scale-150"></div>
+                        <span>Quand passer en conversation,</span>
+                    </li>
+                    <li class="flex items-center gap-4 text-xl group cursor-default hover:translate-x-1 transition-transform">
+                        <div class="w-3 h-3 rounded-full bg-gold transition-transform group-hover:scale-150"></div>
+                        <span>Et quand s’arrêter.</span>
+                    </li>
+                </ul>
+                <div class="mt-12 pt-8 border-t border-slate-100 text-center font-serif italic text-xl">
+                    Parce qu'avant de chercher à convaincre, il faut savoir choisir qui convaincre.
+                </div>
+            </div>
+
+            <div class="mt-16 text-center reveal">
+                <a href="https://buy.stripe.com/14A00k4CD6ZR0h35jva7C02" target="_blank" class="inline-block px-10 py-5 rounded-lg font-bold text-xl transition-all duration-300 hover:scale-105 hover:brightness-110 shadow-xl active:scale-95 text-center bg-gold text-white hover:shadow-gold/20 hover:shadow-lg">
+                    Je veux mieux décider
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- GENESIS -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-navy reveal">Pourquoi j’ai créé COMMENT FIRST</h2>
+            <div class="prose prose-lg max-w-none text-slate-700 leading-relaxed space-y-6 reveal">
+                <p>Ces derniers mois, j’ai passé beaucoup de temps sur LinkedIn. À commenter. À observer. À échanger.</p>
+                <p>Et j’ai constaté la même chose chez beaucoup de professionnels sérieux. Ils font beaucoup de choses “correctement”. Mais ils prennent leurs décisions :</p>
+                
+                <div class="grid md:grid-cols-3 gap-6 py-6 font-bold text-center">
+                    <div class="p-4 rounded border border-peach transition-all duration-300 hover:bg-cream hover:border-gold/50 cursor-default hover:-translate-y-1">Par automatisme</div>
+                    <div class="p-4 rounded border border-peach transition-all duration-300 hover:bg-cream hover:border-gold/50 cursor-default hover:-translate-y-1">Par politesse</div>
+                    <div class="p-4 rounded border border-peach transition-all duration-300 hover:bg-cream hover:border-gold/50 cursor-default hover:-translate-y-1">Par peur de rater quelque chose</div>
+                </div>
+
+                <!-- L'encadré qui était invisible -->
+                <div class="bg-slate-900 text-white p-10 md:p-14 rounded-2xl relative shadow-2xl overflow-hidden group hover:shadow-gold/10 transition-shadow duration-500">
+                    <div class="absolute top-0 left-0 w-full h-full bg-gradient-to-br from-white/5 to-transparent opacity-0 group-hover:opacity-100 transition-opacity duration-700 pointer-events-none"></div>
+                    
+                    <h4 class="text-xl font-bold mb-6 flex items-center gap-3 text-white">
+                        <i data-lucide="zap" class="text-white group-hover:animate-pulse"></i> Résultat :
+                    </h4>
+                    <ul class="space-y-4 text-lg md:text-xl text-white/90">
+                        <li class="transition-transform group-hover:translate-x-1 duration-300">• Trop d’énergie investie au mauvais endroit,</li>
+                        <li class="transition-transform group-hover:translate-x-1 duration-400">• Des conversations qui n’aboutissent pas,</li>
+                        <li class="transition-transform group-hover:translate-x-1 duration-500">• Et des opportunités ratées ou mal qualifiées.</li>
+                    </ul>
+                    <div class="mt-10 pt-10 border-t border-white/10 text-center">
+                        <p class="text-lg text-white/60 uppercase tracking-widest mb-4">L’idée est simple :</p>
+                        <p class="font-bold text-xl md:text-2xl text-white tracking-tight leading-relaxed">
+                            👉 Mieux décider, pour générer des conversations plus utiles pour le business.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- WORK ON -->
+    <section class="py-24 px-6 bg-slate-50">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-navy reveal">Ce que nous allons corriger ensemble</h2>
+            <p class="text-xl mb-12 italic text-slate-600 reveal">
+                Cette journée n’est pas une formation LinkedIn. Vous savez déjà utiliser l’outil. Le travail porte sur autre chose :
+            </p>
+
+            <div class="grid md:grid-cols-2 gap-8 mb-16">
+                <div class="flex gap-4 p-8 bg-white rounded-xl shadow-sm border border-slate-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group reveal delay-100">
+                    <i data-lucide="target" class="text-gold shrink-0 transition-transform group-hover:scale-110"></i>
+                    <p class="text-lg font-medium text-navy">Comment vous choisissez vos interactions</p>
+                </div>
+                <div class="flex gap-4 p-8 bg-white rounded-xl shadow-sm border border-slate-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group reveal delay-200">
+                    <i data-lucide="target" class="text-gold shrink-0 transition-transform group-hover:scale-110"></i>
+                    <p class="text-lg font-medium text-navy">Comment vous lisez les signaux faibles</p>
+                </div>
+                <div class="flex gap-4 p-8 bg-white rounded-xl shadow-sm border border-slate-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group reveal delay-300">
+                    <i data-lucide="target" class="text-gold shrink-0 transition-transform group-hover:scale-110"></i>
+                    <p class="text-lg font-medium text-navy">Comment vous transformez certaines interactions en conversations business</p>
+                </div>
+                <div class="flex gap-4 p-8 bg-white rounded-xl shadow-sm border border-slate-100 transition-all duration-300 hover:shadow-lg hover:-translate-y-1 group reveal delay-100">
+                    <i data-lucide="target" class="text-gold shrink-0 transition-transform group-hover:scale-110"></i>
+                    <p class="text-lg font-medium text-navy">Comment vous évitez les conversations qui ne mèneront nulle part</p>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap justify-center gap-10 text-xl font-bold uppercase tracking-widest text-navy reveal">
+                <span class="flex items-center gap-2 hover:scale-105 transition-transform cursor-default"><i data-lucide="zap" class="text-gold w-5 h-5"></i> Moins de dispersion</span>
+                <span class="flex items-center gap-2 hover:scale-105 transition-transform cursor-default"><i data-lucide="zap" class="text-gold w-5 h-5"></i> Plus de justesse</span>
+                <span class="flex items-center gap-2 hover:scale-105 transition-transform cursor-default"><i data-lucide="zap" class="text-gold w-5 h-5"></i> Plus d'opportunités</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- METHODOLOGY -->
+    <section class="py-24 px-6">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-navy reveal">Comment se déroule la journée</h2>
+            <p class="text-xl mb-12 italic border-l-4 border-gold pl-6 reveal">
+                Nous travaillons uniquement à partir de situations réelles : vos commentaires, vos échanges, vos hésitations concrètes.
+            </p>
+
+            <h4 class="text-2xl font-bold mb-8 text-navy reveal">Pendant la journée, vous clarifiez notamment :</h4>
+            <div class="grid md:grid-cols-2 gap-4 mb-16">
+                <div class="p-4 rounded-lg bg-slate-50 flex gap-3 items-center transition-all hover:bg-cream/50 group cursor-default reveal delay-100">
+                    <i data-lucide="check-circle-2" class="text-gold w-5 h-5 transition-colors group-hover:text-gold/80"></i>
+                    <span class="group-hover:translate-x-1 transition-transform">Quels profils méritent réellement votre attention</span>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 flex gap-3 items-center transition-all hover:bg-cream/50 group cursor-default reveal delay-200">
+                    <i data-lucide="check-circle-2" class="text-gold w-5 h-5 transition-colors group-hover:text-gold/80"></i>
+                    <span class="group-hover:translate-x-1 transition-transform">Ce que vous cherchez quand vous commentez</span>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 flex gap-3 items-center transition-all hover:bg-cream/50 group cursor-default reveal delay-300">
+                    <i data-lucide="check-circle-2" class="text-gold w-5 h-5 transition-colors group-hover:text-gold/80"></i>
+                    <span class="group-hover:translate-x-1 transition-transform">Le moment où une interaction justifie un passage en conversation</span>
+                </div>
+                <div class="p-4 rounded-lg bg-slate-50 flex gap-3 items-center transition-all hover:bg-cream/50 group cursor-default reveal delay-100">
+                    <i data-lucide="check-circle-2" class="text-gold w-5 h-5 transition-colors group-hover:text-gold/80"></i>
+                    <span class="group-hover:translate-x-1 transition-transform">Quand il est stratégiquement plus intelligent de s’arrêter</span>
+                </div>
+            </div>
+
+            <div class="bg-navy text-white p-10 rounded-2xl shadow-xl transition-all duration-500 hover:shadow-2xl hover:bg-[#253650] reveal">
+                <h4 class="text-2xl font-bold mb-8 text-center text-gold">Vous repartez avec :</h4>
+                <div class="grid md:grid-cols-2 gap-10">
+                    <div class="space-y-6">
+                        <div class="flex gap-4 group">
+                            <i data-lucide="arrow-right" class="text-gold w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                            <p class="text-lg">Des supports simples pour décider plus vite et plus juste.</p>
+                        </div>
+                        <div class="flex gap-4 group">
+                            <i data-lucide="arrow-right" class="text-gold w-6 h-6 shrink-0 group-hover:translate-x-1 transition-transform"></i>
+                            <p class="text-lg">Une routine relationnelle claire, applicable immédiatement.</p>
+                        </div>
+                    </div>
+                    <div class="flex flex-col justify-center text-center p-6 border border-white/10 rounded-xl bg-white/5 transition-colors hover:bg-white/10">
+                        <p class="text-sm uppercase tracking-widest opacity-60 mb-2">Philosophie</p>
+                        <p class="text-xl italic">Pas une méthode universelle.</p>
+                        <p class="text-2xl font-bold mt-2 text-gold">👉 Votre cadre de décision.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- OUTCOMES -->
+    <section class="py-24 px-6 bg-cream">
+        <div class="max-w-4xl mx-auto text-center">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-navy reveal">Ce avec quoi vous repartez, concrètement</h2>
+            <p class="text-lg mb-10 font-medium text-left reveal">À la fin de la journée, vous devez pouvoir dire :</p>
+            
+            <div class="grid gap-4 mb-12 text-left">
+                <div class="bg-white p-6 rounded-lg border-l-4 border-gold shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-x-1 reveal delay-100">
+                    <p class="text-xl md:text-2xl font-serif italic text-navy">« Je sais exactement pourquoi je commente. »</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border-l-4 border-gold shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-x-1 reveal delay-200">
+                    <p class="text-xl md:text-2xl font-serif italic text-navy">« Je sais quelles interactions peuvent devenir des opportunités. »</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border-l-4 border-gold shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-x-1 reveal delay-300">
+                    <p class="text-xl md:text-2xl font-serif italic text-navy">« Je sais quand approfondir une conversation. »</p>
+                </div>
+                <div class="bg-white p-6 rounded-lg border-l-4 border-gold shadow-sm transition-all duration-300 hover:shadow-lg hover:translate-x-1 reveal delay-100">
+                    <p class="text-xl md:text-2xl font-serif italic text-navy">« Je sais quand m’arrêter sans perdre d’opportunités. »</p>
+                </div>
+            </div>
+
+            <div class="grid md:grid-cols-3 gap-8 mb-16 text-center">
+                <div class="p-6 transition-transform hover:scale-105 cursor-default reveal delay-100">
+                    <div class="text-4xl font-bold mb-2 text-navy hover:text-gold transition-colors">- Perte</div>
+                    <p class="text-slate-600">Moins de temps perdu sur LinkedIn.</p>
+                </div>
+                <div class="p-6 transition-transform hover:scale-105 cursor-default reveal delay-200">
+                    <div class="text-4xl font-bold mb-2 text-navy hover:text-gold transition-colors">+ Qualité</div>
+                    <p class="text-slate-600">Des conversations mieux qualifiées.</p>
+                </div>
+                <div class="p-6 transition-transform hover:scale-105 cursor-default reveal delay-300">
+                    <div class="text-4xl font-bold mb-2 text-navy hover:text-gold transition-colors">+ Business</div>
+                    <p class="text-slate-600">Transformation renforcée en opportunités.</p>
+                </div>
+            </div>
+
+            <div class="mb-4 reveal">
+                <a href="https://buy.stripe.com/14A00k4CD6ZR0h35jva7C02" target="_blank" class="inline-block px-10 py-5 rounded-lg font-bold text-xl transition-all duration-300 hover:scale-105 hover:brightness-110 shadow-xl active:scale-95 text-center bg-gold text-white hover:shadow-gold/20 hover:shadow-lg">
+                    Installer ma routine LinkedIn
+                </a>
+                <p class="mt-4 text-xs text-slate-500 italic max-w-sm mx-auto leading-relaxed">
+                    Les clients ne sont pas garantis. Mais les décisions qui y mènent sont beaucoup plus maîtrisées.
+                </p>
+            </div>
+        </div>
+    </section>
+
+    <!-- INFOS PRATIQUES -->
+    <section class="py-24 px-6 bg-navy text-white">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-white reveal">Informations pratiques</h2>
+            
+            <div class="grid sm:grid-cols-2 md:grid-cols-3 gap-6 mb-16">
+                <div class="p-8 rounded-xl bg-white/5 border border-white/10 text-center transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 group reveal delay-100">
+                    <i data-lucide="map-pin" class="mx-auto mb-4 text-gold w-8 h-8 transition-transform group-hover:scale-110"></i>
+                    <p class="text-xl font-bold">Strasbourg</p>
+                    <p class="text-xs uppercase tracking-widest opacity-60">Lieu confirmé ultérieurement</p>
+                </div>
+                <div class="p-8 rounded-xl bg-white/5 border border-white/10 text-center transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 group reveal delay-200">
+                    <i data-lucide="calendar" class="mx-auto mb-4 text-gold w-8 h-8 transition-transform group-hover:scale-110"></i>
+                    <p class="text-xl font-bold">13 Février 2026</p>
+                    <p class="text-xs uppercase tracking-widest opacity-60">Vendredi</p>
+                </div>
+                <div class="p-8 rounded-xl bg-white/5 border border-white/10 text-center transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 group reveal delay-300">
+                    <i data-lucide="clock" class="mx-auto mb-4 text-gold w-8 h-8 transition-transform group-hover:scale-110"></i>
+                    <p class="text-xl font-bold">9h00 – 16h30</p>
+                    <p class="text-xs uppercase tracking-widest opacity-60">Journée complète</p>
+                </div>
+                <div class="p-8 rounded-xl bg-white/5 border border-white/10 text-center transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 group reveal delay-100">
+                    <i data-lucide="users" class="mx-auto mb-4 text-gold w-8 h-8 transition-transform group-hover:scale-110"></i>
+                    <p class="text-xl font-bold">Max 8 pers.</p>
+                    <p class="text-xs uppercase tracking-widest opacity-60">Comité restreint</p>
+                </div>
+                <div class="p-8 rounded-xl bg-white/5 border border-white/10 text-center transition-all duration-300 hover:bg-white/10 hover:-translate-y-1 group reveal delay-200">
+                    <i data-lucide="euro" class="mx-auto mb-4 text-gold w-8 h-8 transition-transform group-hover:scale-110"></i>
+                    <p class="text-xl font-bold">500 € HT</p>
+                    <p class="text-xs uppercase tracking-widest opacity-60">Investissement</p>
+                </div>
+            </div>
+
+            <div class="bg-white/10 p-10 rounded-2xl border border-gold/30 relative overflow-hidden group reveal">
+                <div class="absolute top-0 right-0 p-4 transition-transform group-hover:scale-110 duration-500">
+                    <i data-lucide="lightbulb" class="text-gold w-10 h-10 opacity-20"></i>
+                </div>
+                <h4 class="text-2xl font-bold mb-6 transition-colors group-hover:text-gold text-gold">La suite logique</h4>
+                <p class="text-xl leading-relaxed max-w-2xl mb-8">
+                    À l’issue du workshop, une <strong>session stratégique individuelle d’1 heure</strong> est proposée. 
+                    Elle permet de faire le point sur vos enjeux business et de décider d’un accompagnement plus approfondi.
+                </p>
+            </div>
+            
+            <div class="mt-16 text-center reveal">
+                <a href="https://buy.stripe.com/14A00k4CD6ZR0h35jva7C02" target="_blank" class="inline-block px-10 py-5 rounded-lg font-bold text-xl transition-all duration-300 hover:scale-105 hover:brightness-110 shadow-xl active:scale-95 text-center bg-gold text-white hover:shadow-gold/20 hover:shadow-lg">
+                    Sécuriser mon inscription
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION -->
+    <section class="py-24 px-6 bg-white overflow-hidden">
+        <div class="max-w-5xl mx-auto">
+            <div class="flex flex-col md:flex-row items-center gap-12 md:gap-20">
+                <div class="w-full md:w-1/3 relative group reveal">
+                    <div class="aspect-[3/4] rounded-2xl overflow-hidden shadow-2xl relative z-10 border-4 border-white transition-transform duration-500 group-hover:scale-[1.02]">
+                        <img 
+                            src="https://storage.googleapis.com/msgsndr/GkyPszk8Gw1Rn4VClkPV/media/6979e6031fd827712c554576.jpeg" 
+                            alt="Tiana Jeannoda" 
+                            class="w-full h-full object-cover"
+                        />
+                    </div>
+                    <div class="absolute -top-4 -left-4 w-full h-full rounded-2xl z-0 transition-transform duration-500 group-hover:-translate-x-2 group-hover:-translate-y-2 bg-cream"></div>
+                </div>
+                <div class="w-full md:w-2/3 reveal">
+                    <span class="uppercase tracking-[0.3em] text-sm font-bold block mb-4 text-gold">À propos</span>
+                    <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-navy">Je m’appelle Tiana Jeannoda.</h2>
+                    <div class="prose prose-lg text-slate-700 space-y-6 leading-relaxed mb-10">
+                        <p>
+                            Je travaille dans la vente B2B depuis plus de vingt ans et j’ai été formée au closing high ticket. Mon domaine de prédilection est l’acquisition de clients B2B.
+                        </p>
+                        <p>
+                            Si j’ai toujours évolué dans des environnements commerciaux, ma vraie problématique n’a jamais été uniquement le closing. Elle a surtout porté sur l’amont : ouvrir des conversations pertinentes, au bon moment, avec les bonnes personnes.
+                        </p>
+                        <p>
+                            C’est cette réalité terrain qui a donné naissance à l’approche <strong>COMMENT FIRST</strong>. Parce que, que l’on se sente à l’aise avec la vente ou non, la plupart des professionnels rencontrent la même difficulté : transformer leurs interactions LinkedIn en conversations utiles et en opportunités qualifiées, sans se disperser.
+                        </p>
+                    </div>
+                    <a href="https://buy.stripe.com/14A00k4CD6ZR0h35jva7C02" target="_blank" class="inline-block px-10 py-5 rounded-lg font-bold text-xl transition-all duration-300 hover:scale-105 hover:brightness-110 shadow-xl active:scale-95 text-center bg-gold text-white hover:shadow-gold/20 hover:shadow-lg">
+                        Rejoindre Tiana le 13 février
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="py-24 px-6 bg-white">
+        <div class="max-w-3xl mx-auto">
+            <h2 class="text-3xl md:text-4xl font-serif font-bold mb-8 text-navy reveal">Questions fréquentes</h2>
+            <div class="space-y-8">
+                <!-- Q New: Une journée trop longue -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Une journée entière, c’est trop long pour moi.
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        Je comprends la contrainte. Mais COMMENT FIRST™ n’est pas une journée d’information ou de formation. C’est une journée de travail stratégique, qui permet de prendre du recul, de poser des décisions claires et de structurer une pratique que beaucoup gèrent aujourd’hui de manière fragmentée, entre deux rendez-vous. Ce format volontairement concentré permet de faire en une journée ce qui, sinon, s’étale sur des semaines sans jamais être vraiment clarifié. Si vous cherchez un format court à consommer, ce n’est pas le bon espace. Si vous cherchez à poser un cadre durable, une journée complète est ce qui fait la différence.
+                    </p>
+                </div>
+                <!-- Q1 -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Je ne vois pas concrètement ce que cette journée peut m’apporter.
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        COMMENT FIRST™ ne vous apporte pas une méthode de plus à appliquer. Il vous apporte un cadre clair pour décider. Concrètement, à l’issue de la journée, vous savez : où intervenir sur LinkedIn, quelles interactions méritent d’être approfondies, quand une conversation peut devenir une opportunité, et quand il est plus pertinent de s’arrêter. Cela se traduit par moins de dispersion, moins de temps perdu et des conversations mieux qualifiées.
+                    </p>
+                </div>
+                <!-- Q2 -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Mais concrètement, qu’est-ce qu’on va faire pendant cette journée ?
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        COMMENT FIRST™ est une journée de travail, pas une journée de théorie. Nous travaillons à partir de situations réelles : vos commentaires, vos interactions, vos échanges et vos hésitations concrètes sur LinkedIn. L’objectif n’est pas d’apprendre quoi faire, mais de décider comment vous fonctionnez, dans votre contexte. Il y a des temps d’analyse, des exercices de décision et des mises en perspective guidées. À la fin de la journée, vous repartez avec un cadre clair et une routine définie, applicable immédiatement.
+                    </p>
+                </div>
+                <!-- Q3 -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Est-ce que j’ai la garantie d’obtenir des clients après cette journée ?
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        Non. Et c’est volontairement assumé. COMMENT FIRST™ ne garantit pas des clients, parce que personne ne peut garantir un résultat qui dépend de votre offre, de votre marché et de votre exécution. En revanche, cette journée travaille un levier central et maîtrisable : la qualité de vos décisions relationnelles. À l’issue du workshop, vous êtes en mesure de générer des conversations plus pertinentes et d'investir votre énergie au bon endroit. Les clients sont une conséquence de ce travail, pas une promesse.
+                    </p>
+                </div>
+                <!-- Q4 -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Vous ne dites pas quoi écrire en DM. Or moi, je veux savoir quoi écrire.
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        C’est volontaire. Dans COMMENT FIRST™, nous ne travaillons pas l’écriture des messages privés, mais la décision de les envoyer. Dans la réalité du terrain, ce n’est pas la formulation d’un DM qui détermine s’il ouvre une opportunité, mais le contexte dans lequel il s’inscrit : le moment, la relation existante, l’intention et la légitimité. Une fois la décision claire, le message devient simple et naturel.
+                    </p>
+                </div>
+                <!-- Q5 -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Je ne sais pas quoi poster, et je trouve que publier sur LinkedIn est une perte de temps.
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        Vous n’êtes pas obligé de poster pour utiliser LinkedIn efficacement. Poster devient une perte de temps lorsque la publication n’est pas reliée à une intention relationnelle claire. Cette journée vous permet justement de décider si publier fait sens dans votre contexte, pourquoi vous le feriez, et comment l’intégrer (ou non). L’objectif n’est pas de vous faire poster plus, mais de vous faire décider si et pourquoi vous le faites.
+                    </p>
+                </div>
+                <!-- Q6 -->
+                <div class="pb-8 border-b border-slate-100 last:border-0 group cursor-default reveal">
+                    <h4 class="font-bold text-xl mb-4 flex items-start gap-3 transition-colors group-hover:text-gold text-navy">
+                        <i data-lucide="help-circle" class="text-gold w-6 h-6 shrink-0 mt-1 transition-transform group-hover:scale-110"></i>
+                        Mon profil LinkedIn n’est pas optimisé. Est-ce un problème pour participer ?
+                    </h4>
+                    <p class="text-slate-600 pl-9 leading-relaxed text-lg transition-colors group-hover:text-slate-900">
+                        Non. Ce n’est pas un prérequis. Un profil imparfait n’empêche pas d’ouvrir des conversations ni de créer des opportunités. Ce qui fait la différence, c’est la manière dont vous interagissez et choisissez vos interventions. Ce workshop s’adresse à des personnes qui ont déjà une activité, même si tout n’est pas “optimisé”.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="py-24 px-6 text-center bg-cream">
+        <div class="max-w-4xl mx-auto">
+            <h2 class="text-4xl md:text-5xl font-serif font-bold mb-8 uppercase tracking-tighter text-navy reveal">
+                COMMENT FIRST
+            </h2>
+            <p class="text-xl md:text-2xl mb-12 max-w-2xl mx-auto italic font-medium text-navy reveal">
+                Ce n’est pas une journée de réflexion. <br />
+                C’est une journée pour mieux performer relationnellement, sans vous disperser.
+            </p>
+            <div class="reveal">
+                <a href="https://buy.stripe.com/14A00k4CD6ZR0h35jva7C02" target="_blank" class="inline-block px-10 py-5 rounded-lg font-bold text-xl transition-all duration-300 hover:scale-105 hover:brightness-110 shadow-xl active:scale-95 text-center bg-gold text-white mb-2 hover:shadow-gold/20 hover:shadow-lg">
+                    Je m'inscris maintenant
+                </a>
+            </div>
+            <p class="text-sm text-slate-500 italic mt-2 mb-12 reveal">
+                Décisions maîtrisées, routine claire.
+            </p>
+            <div class="w-20 h-1 mx-auto mb-10 bg-gold reveal"></div>
+            <p class="text-sm opacity-60 uppercase tracking-widest text-navy reveal">©️ 2026 — COMMENT FIRST — Strasbourg</p>
+        </div>
+    </footer>
+
+    <!-- Script pour activer les icônes -->
+    <script>
+        lucide.createIcons();
+    </script>
+    
+    <!-- Script pour l'animation au scroll -->
+    <script>
+        document.addEventListener("DOMContentLoaded", function() {
+            var reveals = document.querySelectorAll(".reveal");
+
+            var observer = new IntersectionObserver(function(entries) {
+                entries.forEach(function(entry) {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add("active");
+                        // Une fois animé, on peut arrêter d'observer si on veut que l'animation ne se joue qu'une fois
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, {
+                root: null, // viewport
+                threshold: 0.1, // déclenche quand 10% de l'élément est visible
+                rootMargin: "0px"
+            });
+
+            reveals.forEach(function(reveal) {
+                observer.observe(reveal);
+            });
+        });
+    </script>
+</body>
+</html>
